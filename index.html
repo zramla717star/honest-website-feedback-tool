@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honest Website Feedback Tool — Free</title>
+<meta name="description" content="Free honest feedback on your website. Answer 10 questions and get a score out of 100, your top 3 fixes, and a full findings list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0f766e;
+    --teal-dark: #0b5e57;
+    --teal-light: #e6f4f2;
+    --ink: #14201f;
+    --muted: #52625f;
+    --bg: #f6f8f7;
+    --card: #ffffff;
+    --border: #dde5e3;
+    --red: #b3261e;
+    --amber: #8a5a00;
+    --green: #1a7f37;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  h1, h2, h3 { font-family: "Newsreader", Georgia, serif; line-height: 1.2; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+  a { color: var(--teal); }
+
+  /* Focus ring — visible keyboard focus on every interactive element */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button, input, select, textarea { font: inherit; }
+  button {
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform .08s ease, background-color .15s ease;
+  }
+  button:active { transform: scale(.98); }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--teal-dark);
+    border: 2px solid var(--teal);
+  }
+  .btn-secondary:hover { background: var(--teal-light); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--teal-dark);
+    border: 2px solid var(--border);
+    min-height: 44px;
+  }
+  .btn-ghost:hover { border-color: var(--teal); }
+
+  header.hero { text-align: center; padding: 48px 16px 8px; }
+  header.hero h1 { font-size: 2.4rem; }
+  header.hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 560px; margin: 0 auto 16px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
+  .pill {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 20px;
+  }
+  .step-label {
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  label.field-label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  input[type="url"], input[type="text"], select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[aria-invalid="true"] { border-color: var(--red); }
+  .hint { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+  .error { color: var(--red); font-weight: 600; font-size: .95rem; margin-top: 6px; }
+
+  /* Progress bar under Step 2 */
+  .progress-wrap { margin: 12px 0 4px; }
+  .progress-text { font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+  .progress-track {
+    height: 10px;
+    background: #e8efed;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+
+  fieldset.question {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0 0;
+  }
+  fieldset.question legend { font-weight: 600; padding: 0 6px; }
+  .cat-tag {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+  }
+  .options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .opt {
+    flex: 1 1 90px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #fff;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .opt:hover { border-color: var(--teal); }
+  .opt input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .opt:has(input:checked) {
+    border-color: var(--teal);
+    background: var(--teal-light);
+    color: var(--teal-dark);
+  }
+  .opt:has(input:focus-visible) {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+  .opt:active { transform: scale(.98); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .actions .btn-primary { flex: 1 1 220px; }
+
+  /* Report */
+  #report { scroll-margin-top: 16px; }
+  .score-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .dial-wrap { flex: 0 0 auto; text-align: center; }
+  .dial-num { font-family: "Newsreader", Georgia, serif; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+  .dial-sub { font-size: .9rem; color: var(--muted); }
+  .verdict { font-size: 1.25rem; font-weight: 600; }
+  .verdict.low { color: var(--red); }
+  .verdict.mid { color: var(--amber); }
+  .verdict.high { color: var(--green); }
+  .cat-bar { margin: 12px 0; }
+  .cat-bar .cat-head { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; }
+  .cat-track { height: 10px; background: #e8efed; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .cat-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+  .fix-list, .finding-list { margin: 8px 0 0; padding-left: 20px; }
+  .fix-list li, .finding-list li { margin-bottom: 10px; }
+  .finding-score { font-weight: 700; }
+  .finding-score.bad { color: var(--red); }
+  .finding-score.part { color: var(--amber); }
+  .finding-score.good { color: var(--green); }
+
+  /* Pricing */
+  .tiers { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  @media (min-width: 640px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+  .tier {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tier.featured { border: 2px solid var(--teal); }
+  .tier h3 { font-size: 1.25rem; }
+  .tier .price { font-family: "Newsreader", Georgia, serif; font-size: 2rem; font-weight: 700; }
+  .tier .price span { font-size: 1rem; font-family: "Public Sans", sans-serif; font-weight: 400; color: var(--muted); }
+  .tier ul { list-style: none; margin: 0; padding: 0; }
+  .tier ul li { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+  .tier ul li svg { flex: 0 0 auto; margin-top: 3px; }
+  .tier button { margin-top: auto; width: 100%; }
+  .intro-note {
+    text-align: center;
+    font-weight: 600;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 16px;
+  }
+  .copy-note { font-size: .9rem; color: var(--green); font-weight: 600; margin-top: 8px; min-height: 1.2em; }
+
+  details.faq { border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-top: 12px; background: #fff; }
+  details.faq summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  details.faq p { margin-top: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 40px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Honest Website Feedback Tool</h1>
+    <p class="lead">Is your website turning customers away — or winning them? Answer 10 honest questions and get a score out of 100, your top 3 fixes, and a full findings list.</p>
+    <div class="pill-row">
+      <span class="pill">Free</span>
+      <span class="pill">No sign-up</span>
+      <span class="pill">Takes 2 minutes</span>
+      <span class="pill">Nothing you enter is saved</span>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <p><strong>1.</strong> Enter your website address, business type and goal.<br>
+    <strong>2.</strong> Answer 10 questions — Yes, Partly, or No.<br>
+    <strong>3.</strong> Get your score, your top 3 fixes first, and the full report. Copy it or download it.</p>
+    <p><button type="button" class="btn-ghost" id="demoBtn">See an example first</button></p>
+  </section>
+
+  <form id="feedbackForm" novalidate>
+    <section class="card" aria-labelledby="step1-heading">
+      <p class="step-label">Step 1 of 2</p>
+      <h2 id="step1-heading">Your website</h2>
+
+      <label class="field-label" for="siteUrl">Website address</label>
+      <input type="url" id="siteUrl" name="siteUrl" placeholder="https://www.example.com" aria-describedby="siteUrlHint siteUrlError" autocomplete="url">
+      <p class="hint" id="siteUrlHint">Your shop, service, or business website.</p>
+      <p class="error hidden" id="siteUrlError" tabindex="-1">Please enter your website address first — for example https://www.example.com</p>
+
+      <label class="field-label" for="businessType">Business type</label>
+      <select id="businessType" name="businessType">
+        <option value="Shop / store">Shop / store</option>
+        <option value="Service business">Service business</option>
+        <option value="Restaurant / cafe">Restaurant / cafe</option>
+        <option value="Coach / consultant">Coach / consultant</option>
+        <option value="Etsy seller">Etsy seller</option>
+        <option value="Freelancer">Freelancer</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label class="field-label" for="goal">What do you want visitors to do?</label>
+      <select id="goal" name="goal">
+        <option value="Buy something">Buy something</option>
+        <option value="Call or message me">Call or message me</option>
+        <option value="Book an appointment">Book an appointment</option>
+        <option value="Fill in a form">Fill in a form</option>
+        <option value="Visit my shop">Visit my shop</option>
+      </select>
+    </section>
+
+    <section class="card" aria-labelledby="step2-heading">
+      <p class="step-label">Step 2 of 2</p>
+      <h2 id="step2-heading">10 honest questions</h2>
+      <p>Answer honestly — this only works if you do. There are no wrong answers, only real ones.</p>
+
+      <div class="progress-wrap">
+        <p class="progress-text" id="progressText">0 of 10 questions answered</p>
+        <div class="progress-track" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="progressText">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="questions"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="getReportBtn">Get my report</button>
+        <button type="button" class="btn-secondary" id="demoBtn2">See an example first</button>
+      </div>
+      <p class="error hidden" id="unansweredError" tabindex="-1">Please answer all 10 questions first — the ones left are highlighted above.</p>
+    </section>
+  </form>
+
+  <section class="card hidden" id="report" aria-labelledby="report-heading" tabindex="-1">
+    <p class="step-label">Your report</p>
+    <h2 id="report-heading">Website feedback report</h2>
+    <p id="reportMeta"></p>
+    <div class="score-row">
+      <div class="dial-wrap">
+        <svg width="140" height="140" viewBox="0 0 140 140" role="img" id="dialSvg" aria-label="Website score out of 100">
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#e8efed" stroke-width="12"></circle>
+          <circle id="dialArc" cx="70" cy="70" r="54" fill="none" stroke="#0f766e" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29" transform="rotate(-90 70 70)"></circle>
+        </svg>
+        <div class="dial-num"><span id="scoreNum">0</span><span style="font-size:1.2rem;color:var(--muted)">/100</span></div>
+        <div class="dial-sub">your website score</div>
+      </div>
+      <div style="flex:1 1 240px">
+        <p class="verdict" id="verdict"></p>
+        <p id="verdictDetail"></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:24px">Score by category</h3>
+    <div id="categoryBars"></div>
+
+    <h3 style="margin-top:24px">Fix these 3 first</h3>
+    <ol class="fix-list" id="topFixes"></ol>
+
+    <h3 style="margin-top:24px">Full findings</h3>
+    <ol class="finding-list" id="allFindings"></ol>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="copyReportBtn">Copy report</button>
+      <button type="button" class="btn-secondary" id="downloadReportBtn">Download report (.txt)</button>
+    </div>
+    <p class="copy-note" id="copyNote" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details class="faq" open>
+      <summary>Does this tool scan my website?</summary>
+      <p><strong>No.</strong> This tool does not scan your website itself. The report is built from your own answers to the 10 questions. That is on purpose — only you (or a real visitor) can honestly say whether your site is clear, fast, and trustworthy. A scanner can check speed, but it cannot tell you if a real customer understands what you sell.</p>
+    </details>
+    <details class="faq">
+      <summary>Is it really free?</summary>
+      <p>Yes. The check and the report are free, with no sign-up. If you want the fixes done for you, the paid options are below — but the report is yours to keep either way.</p>
+    </details>
+    <details class="faq">
+      <summary>Is anything I enter saved or shared?</summary>
+      <p>No. Everything runs in your browser. Nothing you type is sent anywhere or saved.</p>
+    </details>
+    <details class="faq">
+      <summary>How is the score worked out?</summary>
+      <p>Each question is worth 10 points: Yes = 10, Partly = 5, No = 0. Ten questions make 100. Each category has 2 questions, so a category percentage is its 20 points turned into a percent.</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="services-heading">
+    <p class="step-label">Need help fixing it?</p>
+    <h2 id="services-heading">Get your site fixed for you</h2>
+    <p>Got your report and want the fixes done? Pick a package. Press the button and a ready-to-send message is copied — paste it into WhatsApp or email.</p>
+
+    <div class="tiers">
+      <article class="tier">
+        <h3>Quick Fix</h3>
+        <p class="price">$79 <span>one-time</span></p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Your top 3 fixes done for you</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Headline and buttons made clear</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ready in a few days</li>
+        </ul>
+        <button type="button" class="btn-primary" data-plan="Quick Fix" data-price="$79">Ask about Quick Fix — $79</button>
+      </article>
+
+      <article class="tier featured">
+        <h3>Homepage Redesign</h3>
+        <p class="price">$299 <span>one-time</span></p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Your whole homepage redesigned</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear headline, trust and next step</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Looks great on phones</li>
+        </ul>
+        <button type="button" class="btn-primary" data-plan="Homepage Redesign" data-price="$299">Ask about Homepage — $299</button>
+      </article>
+
+      <article class="tier">
+        <h3>Full Website</h3>
+        <p class="price">$599 <span>one-time</span></p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Your full website redesigned</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every page clear and easy to use</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Built to turn visitors into customers</li>
+        </ul>
+        <button type="button" class="btn-primary" data-plan="Full Website" data-price="$599">Ask about Full Website — $599</button>
+      </article>
+    </div>
+
+    <p class="intro-note">Introductory prices — for the first 3 clients only</p>
+    <p class="copy-note" id="planCopyNote" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <p>Honest Website Feedback Tool — free, no sign-up, nothing saved.<br>
+    Built as a free open-source tool. The report is based on your own answers — this tool does not scan websites.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [
+    { id: "q1", cat: "Clarity", text: "Can a visitor tell in 5 seconds what you sell and who it is for?",
+      fix: "Make your headline say exactly what you sell and who it is for — in one short line, at the top of the page." },
+    { id: "q2", cat: "Clarity", text: "Is it clear what the visitor should do next — buy, call, or book?",
+      fix: "Add one clear next step on every page — a button that says exactly what happens next, like “Book a call” or “Order now”." },
+    { id: "q3", cat: "Design", text: "Does your site look clean and professional on a phone?",
+      fix: "Tidy up the layout: one clear structure, plenty of white space, and no crowded sections." },
+    { id: "q4", cat: "Design", text: "Do your photos and colours look consistent and modern?",
+      fix: "Use the same 2–3 colours and good, clear photos everywhere — mismatched colours and blurry photos make a site look old." },
+    { id: "q5", cat: "Trust", text: "Does your site show real reviews, photos, or proof of your work?",
+      fix: "Add real reviews, photos of your work, or customer stories — visitors trust proof, not promises." },
+    { id: "q6", cat: "Trust", text: "Is it easy to find how to contact you — phone, email, or address?",
+      fix: "Put your phone number and email where visitors can see them on every page — in the header and the footer." },
+    { id: "q7", cat: "Phone/Speed", text: "Does your site load quickly on a phone?",
+      fix: "Make your site faster: smaller photos, fewer heavy effects, and a simple layout that loads fast on mobile data." },
+    { id: "q8", cat: "Phone/Speed", text: "Are buttons and text big enough to tap and read easily on a phone?",
+      fix: "Make buttons at least 44px tall and body text at least 16px — small text and tiny buttons push phone visitors away." },
+    { id: "q9", cat: "Customer steps", text: "Can a visitor buy, book, or contact you in 3 steps or fewer?",
+      fix: "Cut the steps: a visitor should reach the buy, book, or contact step in 3 taps or fewer — remove every extra form field." },
+    { id: "q10", cat: "Customer steps", text: "Does your site answer the main questions a buyer asks before contacting you — price, delivery, what happens next?",
+      fix: "Answer the top 3 buyer questions on the page itself — price or price range, delivery or timing, and what happens after they contact you." }
+  ];
+
+  var CATEGORIES = ["Clarity", "Design", "Trust", "Phone/Speed", "Customer steps"];
+  var OPTIONS = [
+    { label: "Yes", value: 10 },
+    { label: "Partly", value: 5 },
+    { label: "No", value: 0 }
+  ];
+
+  // Demo answers — they score 35/100, with Clarity at 25%.
+  var DEMO_ANSWERS = { q1: 5, q2: 0, q3: 5, q4: 0, q5: 5, q6: 5, q7: 0, q8: 5, q9: 5, q10: 5 };
+
+  var form = document.getElementById("feedbackForm");
+  var questionsBox = document.getElementById("questions");
+  var progressText = document.getElementById("progressText");
+  var progressBar = document.getElementById("progressBar");
+  var progressFill = document.getElementById("progressFill");
+  var reportSection = document.getElementById("report");
+  var siteUrlInput = document.getElementById("siteUrl");
+  var siteUrlError = document.getElementById("siteUrlError");
+  var unansweredError = document.getElementById("unansweredError");
+
+  // Build the 10 questions as proper radio groups (arrow-key selectable,
+  // screen readers announce the selected state).
+  QUESTIONS.forEach(function (q, i) {
+    var fs = document.createElement("fieldset");
+    fs.className = "question";
+    fs.id = "fs-" + q.id;
+
+    var tag = document.createElement("span");
+    tag.className = "cat-tag";
+    tag.textContent = q.cat;
+    fs.appendChild(tag);
+
+    var legend = document.createElement("legend");
+    legend.textContent = (i + 1) + ". " + q.text;
+    fs.appendChild(legend);
+
+    var opts = document.createElement("div");
+    opts.className = "options";
+    opts.setAttribute("role", "presentation");
+    OPTIONS.forEach(function (opt) {
+      var label = document.createElement("label");
+      label.className = "opt";
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = q.id;
+      input.value = String(opt.value);
+      var span = document.createElement("span");
+      span.textContent = opt.label;
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    fs.appendChild(opts);
+    questionsBox.appendChild(fs);
+  });
+
+  function getAnswers() {
+    var answers = {};
+    QUESTIONS.forEach(function (q) {
+      var checked = form.querySelector('input[name="' + q.id + '"]:checked');
+      answers[q.id] = checked ? parseInt(checked.value, 10) : null;
+    });
+    return answers;
+  }
+
+  function answeredCount(answers) {
+    var n = 0;
+    QUESTIONS.forEach(function (q) { if (answers[q.id] !== null) n++; });
+    return n;
+  }
+
+  function updateProgress() {
+    var n = answeredCount(getAnswers());
+    progressText.textContent = n + " of 10 questions answered";
+    progressBar.setAttribute("aria-valuenow", String(n));
+    progressFill.style.width = (n * 10) + "%";
+  }
+
+  form.addEventListener("change", updateProgress);
+
+  function verdictFor(total) {
+    if (total >= 80) return { text: "Your site is doing a great job — a few small fixes will make it even better.", cls: "high" };
+    if (total >= 60) return { text: "Your site is doing okay, but it is losing some customers.", cls: "mid" };
+    if (total >= 40) return { text: "Your site is losing customers it could win.", cls: "mid" };
+    return { text: "Your site is turning customers away.", cls: "low" };
+  }
+
+  function computeReport(answers) {
+    var total = 0;
+    var cats = CATEGORIES.map(function (cat) {
+      var qs = QUESTIONS.filter(function (q) { return q.cat === cat; });
+      var sum = qs.reduce(function (acc, q) { return acc + answers[q.id]; }, 0);
+      return { name: cat, score: sum, pct: Math.round((sum / 20) * 100) };
+    });
+    var findings = QUESTIONS.map(function (q, i) {
+      var v = answers[q.id];
+      return {
+        n: i + 1,
+        cat: q.cat,
+        text: q.text,
+        value: v,
+        label: v === 10 ? "Yes" : (v === 5 ? "Partly" : "No"),
+        fix: q.fix
+      };
+    });
+    findings.forEach(function (f) { total += f.value; });
+    var sorted = findings.slice().sort(function (a, b) { return a.value - b.value; });
+    var top3 = sorted.filter(function (f) { return f.value < 10; }).slice(0, 3);
+    if (top3.length === 0) top3 = sorted.slice(0, 3);
+    return { total: total, cats: cats, findings: findings, top3: top3 };
+  }
+
+  function scoreClass(v) {
+    return v === 0 ? "bad" : (v === 5 ? "part" : "good");
+  }
+
+  var lastReportText = "";
+  var lastSite = "";
+
+  function renderReport(report, site, businessType, goal) {
+    lastSite = site || "";
+    document.getElementById("reportMeta").textContent =
+      "Website: " + (site || "—") + "  •  Business: " + businessType + "  •  Goal: " + goal;
+
+    var v = verdictFor(report.total);
+    document.getElementById("scoreNum").textContent = String(report.total);
+    var arc = document.getElementById("dialArc");
+    arc.style.strokeDashoffset = String(339.29 * (1 - report.total / 100));
+    document.getElementById("dialSvg").setAttribute("aria-label", "Website score " + report.total + " out of 100");
+    var verdictEl = document.getElementById("verdict");
+    verdictEl.textContent = v.text;
+    verdictEl.className = "verdict " + v.cls;
+    document.getElementById("verdictDetail").textContent =
+      "You scored " + report.total + " out of 100. The lowest categories below are where customers are most likely being lost.";
+
+    var bars = document.getElementById("categoryBars");
+    bars.innerHTML = "";
+    report.cats.forEach(function (c) {
+      var wrap = document.createElement("div");
+      wrap.className = "cat-bar";
+      var head = document.createElement("div");
+      head.className = "cat-head";
+      var name = document.createElement("span");
+      name.textContent = c.name;
+      var pct = document.createElement("span");
+      pct.textContent = c.pct + "%";
+      head.appendChild(name);
+      head.appendChild(pct);
+      var track = document.createElement("div");
+      track.className = "cat-track";
+      var fill = document.createElement("div");
+      fill.className = "cat-fill";
+      fill.style.width = c.pct + "%";
+      track.appendChild(fill);
+      wrap.appendChild(head);
+      wrap.appendChild(track);
+      bars.appendChild(wrap);
+    });
+
+    var top = document.getElementById("topFixes");
+    top.innerHTML = "";
+    report.top3.forEach(function (f) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = f.text + " ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(f.fix));
+      top.appendChild(li);
+    });
+
+    var all = document.getElementById("allFindings");
+    all.innerHTML = "";
+    report.findings.forEach(function (f) {
+      var li = document.createElement("li");
+      var badge = document.createElement("span");
+      badge.className = "finding-score " + scoreClass(f.value);
+      badge.textContent = f.label + " (" + f.value + "/10)";
+      li.appendChild(badge);
+      li.appendChild(document.createTextNode(" — " + f.text + " "));
+      if (f.value < 10) {
+        var em = document.createElement("em");
+        em.textContent = f.fix;
+        li.appendChild(em);
+      } else {
+        li.appendChild(document.createTextNode("Looking good — keep it that way."));
+      }
+      all.appendChild(li);
+    });
+
+    var lines = [];
+    lines.push("HONEST WEBSITE FEEDBACK REPORT");
+    lines.push("Website: " + (site || "—"));
+    lines.push("Business: " + businessType + "  •  Goal: " + goal);
+    lines.push("");
+    lines.push("Score: " + report.total + "/100 — " + v.text);
+    lines.push("");
+    lines.push("Score by category:");
+    report.cats.forEach(function (c) { lines.push("- " + c.name + ": " + c.pct + "%"); });
+    lines.push("");
+    lines.push("Fix these 3 first:");
+    report.top3.forEach(function (f, i) { lines.push((i + 1) + ". " + f.text + " — " + f.fix); });
+    lines.push("");
+    lines.push("Full findings:");
+    report.findings.forEach(function (f) {
+      lines.push((f.n) + ". [" + f.label + " " + f.value + "/10] " + f.text + (f.value < 10 ? " — " + f.fix : " — Looking good."));
+    });
+    lines.push("");
+    lines.push("Note: this tool does not scan websites. This report is based on your own answers.");
+    lastReportText = lines.join("\n");
+
+    reportSection.classList.remove("hidden");
+    reportSection.focus();
+    reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("copyNote").textContent = "";
+  }
+
+  function siteIsValid() {
+    var val = siteUrlInput.value.trim();
+    if (!val) {
+      siteUrlError.classList.remove("hidden");
+      siteUrlInput.setAttribute("aria-invalid", "true");
+      siteUrlError.focus();
+      siteUrlInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+    siteUrlError.classList.add("hidden");
+    siteUrlInput.removeAttribute("aria-invalid");
+    return true;
+  }
+
+  siteUrlInput.addEventListener("input", function () {
+    if (siteUrlInput.value.trim()) {
+      siteUrlError.classList.add("hidden");
+      siteUrlInput.removeAttribute("aria-invalid");
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    unansweredError.classList.add("hidden");
+    if (!siteIsValid()) return;
+    var answers = getAnswers();
+    var missing = QUESTIONS.filter(function (q) { return answers[q.id] === null; });
+    if (missing.length > 0) {
+      unansweredError.classList.remove("hidden");
+      unansweredError.focus();
+      document.getElementById("fs-" + missing[0].id).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var report = computeReport(answers);
+    renderReport(
+      report,
+      siteUrlInput.value.trim(),
+      document.getElementById("businessType").value,
+      document.getElementById("goal").value
+    );
+  });
+
+  function showDemo() {
+    var report = computeReport(DEMO_ANSWERS);
+    renderReport(report, "https://www.example-shop.com", "Shop / store", "Buy something");
+  }
+
+  document.getElementById("demoBtn").addEventListener("click", showDemo);
+  document.getElementById("demoBtn2").addEventListener("click", showDemo);
+
+  function copyText(text, noteEl, okMsg) {
+    function done() { noteEl.textContent = okMsg; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { noteEl.textContent = "Copy did not work — please select the text and copy it by hand."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.getElementById("copyReportBtn").addEventListener("click", function () {
+    copyText(lastReportText, document.getElementById("copyNote"), "Report copied — paste it anywhere.");
+  });
+
+  document.getElementById("downloadReportBtn").addEventListener("click", function () {
+    var blob = new Blob([lastReportText], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "website-feedback-report.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    document.getElementById("copyNote").textContent = "Report downloaded as website-feedback-report.txt.";
+  });
+
+  // Paid service: copy a ready-to-send message for WhatsApp / email.
+  document.querySelectorAll("[data-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var plan = btn.getAttribute("data-plan");
+      var price = btn.getAttribute("data-price");
+      var msg = "Hi! I used your free Honest Website Feedback Tool";
+      if (lastSite) msg += " on " + lastSite;
+      msg += ". I'd like the " + plan + " (" + price + "). Please tell me the next step. Thank you!";
+      copyText(msg, document.getElementById("planCopyNote"), "Message copied — paste it into WhatsApp or email.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
